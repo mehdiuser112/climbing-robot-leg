@@ -1,0 +1,112 @@
+{
+  "neutral (0, 20, -110)": {
+    "angles": [
+      0,
+      20,
+      -110
+    ],
+    "foot_mm": [
+      144.6,
+      0.0,
+      -75.7
+    ],
+    "collisions": []
+  },
+  "femur level, tibia down": {
+    "angles": [
+      0,
+      0,
+      -90
+    ],
+    "foot_mm": [
+      150.0,
+      0.0,
+      -106.5
+    ],
+    "collisions": []
+  },
+  "reach forward up": {
+    "angles": [
+      40,
+      45,
+      -60
+    ],
+    "foot_mm": [
+      190.9,
+      160.2,
+      53.5
+    ],
+    "collisions": []
+  },
+  "reach back low": {
+    "angles": [
+      -40,
+      -30,
+      -120
+    ],
+    "foot_mm": [
+      19.4,
+      -16.3,
+      -86.5
+    ],
+    "collisions": []
+  },
+  "leg raised high": {
+    "angles": [
+      0,
+      70,
+      -40
+    ],
+    "foot_mm": [
+      203.4,
+      0.0,
+      173.1
+    ],
+    "collisions": []
+  },
+  "leg tucked": {
+    "angles": [
+      0,
+      50,
+      -140
+    ],
+    "foot_mm": [
+      117.9,
+      0.0,
+      -37.6
+    ],
+    "collisions": [
+      [
+        "femur_link",
+        "tibia_link",
+        138.2
+      ]
+    ]
+  },
+  "hip yaw +90": {
+    "angles": [
+      90,
+      20,
+      -110
+    ],
+    "foot_mm": [
+      0.0,
+      144.6,
+      -75.7
+    ],
+    "collisions": []
+  },
+  "hip yaw -90": {
+    "angles": [
+      -90,
+      20,
+      -110
+    ],
+    "foot_mm": [
+      0.0,
+      -144.6,
+      -75.7
+    ],
+    "collisions": []
+  }
+}

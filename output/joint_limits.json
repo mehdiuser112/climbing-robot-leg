@@ -1,0 +1,26 @@
+{
+  "q1 +": [
+    120,
+    "body_mount x coxa_link"
+  ],
+  "q1 -": [
+    -120,
+    "body_mount x coxa_link"
+  ],
+  "q2 +": [
+    130,
+    "coxa_link x femur_link"
+  ],
+  "q2 -": [
+    -70,
+    "coxa_link x tibia_link"
+  ],
+  "q3 +": [
+    70,
+    null
+  ],
+  "q3 -": [
+    -130,
+    "femur_link x tibia_link"
+  ]
+}
