@@ -35,6 +35,14 @@ A 3-joint robot leg designed for a multi-legged climbing robot. It's fully param
 
 **What this means:** the MG996R is fine near the neutral pose, but it can't hold the robot with the leg stretched out. Possible fixes: keep the gait close to neutral, run the servos at 6 V, use a stronger servo (for example DS3218, about 2 N·m), or make L3 shorter.
 
+- **On a wall** (`wall_check.py`): all holding feet and all three servos in 3D. The weight now pulls along the wall, so the **hip yaw** servo carries it, over the whole reach of the leg. The knee, which has almost nothing to do on the floor in the neutral pose, works as well.
+
+| 1.5 kg, neutral pose | Feet holding | Pull-off per foot | Hip yaw | Femur | Knee |
+|---|---|---|---|---|---|
+| 4 legs | 3 | 4.1 N | 0.67 N·m (73%) | 0.38 N·m (41%) | 0.51 N·m (56%) |
+| 6 legs | 3 | 4.3 N | 0.90 N·m (98% ⚠) | 0.08 N·m (9%) | 0.37 N·m (41%) |
+| 6 legs | 5 | 3.5 N | 0.50 N·m (54%) | 0.15 N·m (17%) | 0.22 N·m (24%) |
+
 ![step cycle](output/step_cycle.gif)
 
 ## Files
@@ -43,6 +51,7 @@ leg_model.py          all geometry + forward/inverse kinematics (CadQuery)
 check_and_export.py   collision check + STEP/STL export
 joint_limits.py       joint sweep -> collision-free ranges
 torque_check.py       static servo torque estimate
+wall_check.py         forces on the feet and servo torques on a wall (3D)
 render.py             renders, workspace plot, IK animation
 output/step/          STEP files (open in Onshape / Fusion / SolidWorks)
 output/stl_print/     STL files ready to slice
@@ -69,7 +78,7 @@ PETG if you have it, 0.2 mm layers, 4 walls, 30–40% gyroid infill. Lay each pa
 ## Before printing — known limits
 - The servo dimensions are **approximate**. Measure your MG996R with calipers and update `S_*`, `TAB_*` and `HORN_HOLE_R` at the top of `leg_model.py`. The horn hole pattern is different between sellers.
 - The renders are simple matplotlib previews, not photorealistic.
-- The torque estimate is a static, 2D, vertical-load estimate. On a wall, gravity pulls along the wall and the foot also has to resist being pulled away from it. That needs a proper 3D force analysis, which is the next step.
+- `torque_check.py` is a static, 2D, vertical-load estimate for the floor. `wall_check.py` is static and 3D for a wall. It shares the load as if all feet were equal springs, and leaves out the weight of single legs and bending. Body size, hip places and centre of mass at the top of the file are guesses: change them to your robot.
 - Next steps: FEA on the femur U-bracket, foot adhesion tests, and loading the leg into a PyBullet/MuJoCo simulation.
 
 ## How this was made
